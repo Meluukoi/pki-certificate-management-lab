@@ -9,17 +9,19 @@ This is an isolated, synthetic learning environment, not a production deployment
 ## Architecture
 
 ```mermaid
-flowchart LR
-  subgraph LAB[VirtualBox internal network: CORPNEt / 192.168.10.0/24]
-    DC[DC01 / Windows Server 2022\nAD DS and DNS\n192.168.10.10]
-    CA[PKI01 / Windows Server 2022\nAD CS Enterprise Root CA\n192.168.10.50]
-    CLIENT[WIN11-01 / Windows 11\nDomain client and IIS HTTPS]
-    CA <-->|AD integration and publication| DC
-    CLIENT <-->|DNS, enrollment policy, LDAP CRLs| DC
-    CLIENT <-->|Certificate enrollment| CA
-  end
-  HOST[Physical Windows PC\nOpenSSL offline verification]
-  CLIENT -.->|Temporary public certificate export| HOST
+flowchart TD
+    subgraph LAB["VirtualBox Internal Network - CORPNEt"]
+        DC["DC01<br/>Windows Server 2022<br/>AD DS and DNS<br/>192.168.10.10"]
+        CA["PKI01<br/>Windows Server 2022<br/>Enterprise Root CA<br/>192.168.10.50"]
+        CLIENT["WIN11-01<br/>Windows 11 Domain Client<br/>IIS HTTPS Endpoint"]
+
+        DC <-->|AD integration| CA
+        DC <-->|DNS and LDAP CRLs| CLIENT
+        CA <-->|Certificate enrollment| CLIENT
+    end
+
+    HOST["Physical Windows PC<br/>OpenSSL Offline Verification"]
+    CLIENT -.->|Public certificate export| HOST
 ```
 
 The `corp.lab` domain and DC01 were reused from an existing Active Directory lab. PKI01 used only the internal network; DC01 also had a NAT adapter. WIN11-01 served as both the test workstation and IIS endpoint for convenience. The temporary shared folder was disconnected at the end.
