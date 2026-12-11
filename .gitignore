@@ -1,0 +1,14 @@
+# Never commit certificate/key material or VM images
+*.pfx
+*.p12
+*.key
+*.pem
+*.cer
+*.crt
+*.crl
+*.pvk
+*.vdi
+*.vmdk
+*.vbox*
+*.iso
+.env
