@@ -1,6 +1,6 @@
 # Selected lab evidence
 
-December 11, 2026. Original screenshot pixels preserved. Filenames identify milestones, not continuous sequence numbers. Only substantive evidence is included.
+December 11, 2026. Original screenshot pixels preserved except for targeted opaque masking of the personal Windows username in the OpenSSL screenshot. Filenames identify milestones, not continuous sequence numbers. Only substantive evidence is included.
 
 | Screenshot | What it demonstrates |
 |---|---|

@@ -12,3 +12,13 @@
 *.vbox*
 *.iso
 .env
+
+# Additional certificate and key containers
+*.der
+*.csr
+*.p7b
+*.p7c
+*.jks
+*.p8
+*.kdb
+*.keystore
